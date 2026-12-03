@@ -1,0 +1,36 @@
+[
+  {
+    "slug": "dieu-khoan",
+    "title": "Điều khoản sử dụng",
+    "intro": "Điều khoản áp dụng khi truy cập tharo.vn và tìm hiểu dịch vụ của Tharo Beauty.",
+    "sections": [
+      ["Phạm vi website", "Tharo.vn giới thiệu các dịch vụ làm móng, nối mi và gội đầu dược liệu thực hiện tại tiệm. Website không có tài khoản khách hàng, giỏ hàng, thanh toán hoặc xác nhận lịch tự động. Các nút liên hệ mở kênh trao đổi tương ứng."],
+      ["Thông tin dịch vụ", "Ảnh trên website minh họa dịch vụ hoặc phong cách. Hãy xác nhận mẫu, phạm vi công việc, giá, các khoản phí nếu có và điều kiện ưu đãi với tiệm trước khi đồng ý sử dụng dịch vụ."],
+      ["Sử dụng nội dung", "Bạn có thể tham khảo và chia sẻ liên kết đến website. Việc sử dụng lại logo, hình ảnh hoặc nội dung phải tôn trọng quyền sở hữu trí tuệ và các quyền khác có liên quan."],
+      ["Quyền của khách hàng", "Điều khoản này được áp dụng theo pháp luật Việt Nam và không làm giảm quyền bắt buộc của người tiêu dùng. Khi có thay đổi chính sách, thông tin mới được đăng trên website. Điều kiện đã xác nhận cho lịch hẹn được xử lý theo thỏa thuận và pháp luật áp dụng."]
+    ]
+  },
+  {
+    "slug": "bao-mat",
+    "title": "Chính sách bảo vệ dữ liệu cá nhân",
+    "intro": "Thông tin về dữ liệu kỹ thuật khi truy cập website và dữ liệu bạn cung cấp khi liên hệ Tharo Beauty.",
+    "sections": [
+      ["Dữ liệu khi truy cập", "Website không có hệ thống tài khoản hoặc mã theo dõi quảng cáo. Công cụ soạn yêu cầu đặt lịch xử lý nội dung ngay trong trình duyệt, không gửi về máy chủ. Khi bấm sao chép, nội dung được ghi vào bảng tạm của thiết bị. Bạn chủ động dán và gửi qua kênh liên hệ đã chọn. Website không chủ động đặt cookie theo dõi. Đơn vị lưu trữ có thể xử lý địa chỉ IP, thời điểm truy cập và thông tin kỹ thuật của yêu cầu để phân phối trang, bảo đảm an toàn và xử lý sự cố."],
+      ["Dữ liệu khi liên hệ và mục đích sử dụng", "Khi gọi, gửi email hoặc nhắn qua Messenger hay Zalo, bạn có thể cung cấp tên, thông tin liên hệ, lịch mong muốn, nội dung trao đổi hoặc hình ảnh tham khảo. Dữ liệu cần thiết được dùng để trả lời, tư vấn, xác nhận lịch, phục vụ yêu cầu và giải quyết phản ánh. Việc xử lý dựa trên căn cứ phù hợp theo pháp luật, bao gồm sự đồng ý khi pháp luật yêu cầu. Vui lòng chỉ gửi thông tin cần thiết cho yêu cầu của bạn."],
+      ["Bên nhận và dịch vụ bên ngoài", "Thông tin có thể được tiếp cận bởi người phụ trách yêu cầu, nhà cung cấp hạ tầng hoặc kênh liên hệ tương ứng và cơ quan có thẩm quyền khi pháp luật yêu cầu. Zalo, Messenger, Facebook và Google Maps áp dụng chính sách riêng khi bạn mở liên kết. Các nhà cung cấp có thể xử lý dữ liệu ở ngoài Việt Nam. Việc xử lý hoặc chuyển dữ liệu thuộc trách nhiệm của Tharo phải đáp ứng quy định áp dụng."],
+      ["Thời gian lưu và an toàn dữ liệu", "Thời gian lưu phụ thuộc vào mục đích xử lý, yêu cầu đang giải quyết và thời hạn bắt buộc theo pháp luật. Tharo giới hạn người được tiếp cận theo công việc và xử lý yêu cầu xóa theo quy định. Việc gửi dữ liệu qua Internet có rủi ro truy cập trái phép, vì vậy không gửi mật khẩu, mã xác thực hoặc thông tin thanh toán qua tin nhắn."],
+      ["Quyền của bạn", "Bạn có thể yêu cầu được biết, truy cập, chỉnh sửa, cung cấp hoặc xóa dữ liệu, hạn chế hay phản đối xử lý, rút lại sự đồng ý khi áp dụng, khiếu nại, khởi kiện hoặc yêu cầu bồi thường theo quy định. Gửi yêu cầu qua email bên dưới, nêu rõ nội dung cần xử lý và kênh bạn đã liên hệ. Tharo có thể xác minh danh tính ở mức cần thiết trước khi phản hồi."]
+    ]
+  },
+  {
+    "slug": "chinh-sach-dich-vu",
+    "title": "Đặt lịch, thanh toán và khiếu nại",
+    "intro": "Cách đặt, đổi hoặc hủy lịch và gửi yêu cầu hỗ trợ tại Tharo Beauty.",
+    "sections": [
+      ["Đặt lịch và xác nhận", "Liên hệ hotline hoặc Messenger, cho biết dịch vụ, số người và thời gian mong muốn. Bạn có thể kiểm tra và sửa các thông tin này trước khi hai bên xác nhận. Dịch vụ được thực hiện tại địa chỉ của tiệm."],
+      ["Giá, phí và thanh toán", "Tiệm trao đổi giá bằng đồng Việt Nam, tổng số tiền, thuế hoặc phụ phí nếu áp dụng và hình thức thanh toán trước khi bạn đồng ý thực hiện. Mọi thay đổi hoặc dịch vụ bổ sung cần được bạn chấp thuận trước. Website không thu tiền hoặc nhận thông tin thẻ."],
+      ["Đổi lịch, hủy lịch và hoàn tiền", "Liên hệ qua kênh đã đặt để yêu cầu đổi hoặc hủy lịch. Khung giờ thay thế phụ thuộc vào lịch trống. Nếu có điều kiện về đặt cọc, thời hạn đổi hủy, chi phí hoặc hoàn tiền, tiệm thông báo để bạn xem xét trước khi xác nhận. Yêu cầu hoàn tiền được xử lý theo thỏa thuận và pháp luật, bao gồm quyền của khách nếu dịch vụ không được cung ứng đúng nội dung đã cam kết."],
+      ["Phản ánh và giải quyết tranh chấp", "Gửi phản ánh qua hotline, email hoặc trực tiếp tại tiệm. Nêu ngày hẹn, dịch vụ, vấn đề và phương án mong muốn. Tharo tiếp nhận, xác minh và thông báo hướng giải quyết. Nếu việc thương lượng không đạt kết quả, bạn có thể yêu cầu hỗ trợ từ cơ quan có thẩm quyền, tổ chức bảo vệ người tiêu dùng hoặc sử dụng phương thức giải quyết khác theo pháp luật."]
+    ]
+  }
+]

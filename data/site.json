@@ -1,0 +1,104 @@
+{
+  "name": "Tharo Beauty",
+  "url": "https://tharo.vn",
+  "description": "Làm móng, nối mi và gội đầu dược liệu tại Hoàng Quốc Việt, Cầu Giấy, Hà Nội.",
+  "address": "Số 3, ngõ 367 Hoàng Quốc Việt, Cầu Giấy, Hà Nội",
+  "phone": "0353 523 210",
+  "tel": "+84353523210",
+  "zalo": "https://zalo.me/0353523210",
+  "email": "info@tharo.vn",
+  "facebook": "https://www.facebook.com/profile.php?id=61597377381207",
+  "messenger": "https://m.me/61597377381207",
+  "hours": null,
+  "operator": null,
+  "services": [
+    {
+      "slug": "lam-mong",
+      "title": "Làm móng",
+      "label": "NAIL",
+      "image": "/images/lam-mong.webp",
+      "alt": "Mẫu móng hồng sữa với nơ nhỏ và điểm nhũ",
+      "description": "Từ tông hồng sữa nhẹ nhàng đến những chi tiết nơ, nhũ và ánh ngọc trai. Gửi mẫu bạn thích để Tharo tư vấn kiểu dáng và màu sơn.",
+      "details": [
+        "Chọn dáng móng và màu sơn phù hợp với sở thích.",
+        "Trao đổi về chi tiết trang trí và chi phí trước khi làm.",
+        "Nếu đã có mẫu yêu thích, bạn có thể gửi trước qua Messenger."
+      ],
+      "summary": "Dáng móng · Màu sơn · Trang trí",
+      "openingPrice": 89000,
+      "openingOffer": "Đi 2 người làm móng, tặng thiết kế 1 móng bất kỳ."
+    },
+    {
+      "slug": "noi-mi",
+      "title": "Nối mi",
+      "label": "LASH",
+      "image": "/images/noi-mi.webp",
+      "alt": "Mẫu mi Douyin với các cụm mi tách nét",
+      "description": "Tạo điểm nhấn cho dáng mắt với kiểu mi Douyin tách nét. Tharo tư vấn độ dài, độ cong và độ đậm theo hiệu ứng bạn muốn.",
+      "details": [
+        "Trao đổi về dáng mắt và hiệu ứng mi bạn mong muốn.",
+        "Báo cho tiệm trước nếu mắt dễ kích ứng hoặc từng phản ứng với keo nối mi.",
+        "Hỏi kỹ thuật viên cách chăm sóc mi sau khi thực hiện."
+      ],
+      "summary": "Tư vấn dáng mi · Mi Douyin",
+      "openingPrice": 159000,
+      "openingOffer": "Đi 2 người nối mi, tặng mi dưới."
+    },
+    {
+      "slug": "goi-dau",
+      "title": "Gội đầu dược liệu",
+      "label": "HAIR WASH",
+      "image": "/images/goi-dau.webp",
+      "alt": "Minh họa gội đầu thư giãn tại bồn gội",
+      "description": "Một khoảng nghỉ sau ngày bận rộn với dịch vụ gội đầu bằng dầu dược liệu. Nhắn Tharo để hỏi lựa chọn dịch vụ và thời gian phù hợp.",
+      "details": [
+        "Trao đổi trước nếu da đầu nhạy cảm với thành phần của sản phẩm.",
+        "Liên hệ tiệm để xác nhận thời lượng, nội dung và giá dịch vụ."
+      ],
+      "summary": "Gội bằng dầu dược liệu",
+      "openingPrice": 49000,
+      "openingOffer": "Gội đầu, tặng thêm 5 phút massage."
+    }
+  ],
+  "faq": [
+    [
+      "Làm sao để đặt lịch?",
+      "Nhắn Messenger hoặc gọi hotline 0353 523 210. Cho Tharo biết dịch vụ bạn muốn, ngày giờ dự kiến và số người. Lịch hẹn có hiệu lực khi tiệm xác nhận."
+    ],
+    [
+      "Làm sao để biết giá hiện tại?",
+      "Liên hệ Tharo để nhận báo giá theo dịch vụ và mẫu bạn chọn. Tiệm trao đổi tổng chi phí trước khi thực hiện."
+    ],
+    [
+      "Có thể gửi mẫu móng hoặc mẫu mi trước không?",
+      "Có. Bạn có thể gửi ảnh tham khảo qua Messenger để Tharo tư vấn và xác nhận phương án phù hợp."
+    ],
+    [
+      "Nếu muốn đổi hoặc hủy lịch thì sao?",
+      "Gọi hotline hoặc nhắn qua kênh đã đặt lịch để kiểm tra khung giờ thay thế và các điều kiện đã được thông báo khi xác nhận lịch."
+    ],
+    [
+      "Tiệm ở đâu và mở cửa lúc nào?",
+      "Tharo Beauty ở số 3, ngõ 367 Hoàng Quốc Việt, Cầu Giấy, Hà Nội. Vui lòng liên hệ tiệm để xác nhận giờ phục vụ trước khi ghé."
+    ]
+  ],
+  "visit": [
+    [
+      "Chọn dịch vụ",
+      "Xem các lựa chọn hoặc gửi ảnh mẫu để Tharo tư vấn."
+    ],
+    [
+      "Trao đổi với tiệm",
+      "Cho Tharo biết ngày giờ mong muốn và số khách. Tiệm sẽ báo giá và kiểm tra lịch."
+    ],
+    [
+      "Chờ xác nhận",
+      "Chỉ lên lịch ghé sau khi Tharo xác nhận khung giờ với bạn."
+    ]
+  ],
+  "opening": {
+    "date": "Chủ nhật, 29/11/2026",
+    "discountPercent": 15,
+    "note": "Poster không ghi ngày kết thúc hoặc điều kiện áp dụng đồng thời. Vui lòng hỏi Tharo về giá hiện tại và ưu đãi còn áp dụng trước khi đặt lịch."
+  }
+}

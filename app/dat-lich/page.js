@@ -1,0 +1,30 @@
+import { ArrowLeft, ArrowUpRight, MapPin, Phone } from "lucide-react";
+import site from "../../data/site.json";
+import BookingForm from "./booking-form";
+
+export const metadata = {
+  title: "Đặt lịch",
+  description: "Soạn yêu cầu đặt lịch làm móng, nối mi hoặc gội đầu tại Tharo Beauty.",
+  alternates: { canonical: "/dat-lich/" }
+};
+
+export default function BookingPage() {
+  const services = site.services.map(({ slug, title }) => ({ slug, title }));
+
+  return <main id="noi-dung" className="shell booking">
+    <a className="text-link" href="/#dich-vu"><ArrowLeft size={17} /> Xem dịch vụ</a>
+    <div className="booking-grid">
+      <div>
+        <p className="kicker">ĐẶT LỊCH TẠI THARO</p>
+        <h1>Chọn giờ<br /><em>ghé tiệm.</em></h1>
+        <p className="lead">Soạn yêu cầu, sao chép rồi gửi qua Messenger. Tharo sẽ kiểm tra lịch và báo giá trước khi bạn xác nhận.</p>
+        <div className="booking-contact">
+          <p><MapPin size={18} /> {site.address}</p>
+          <a className="text-link" href={`tel:${site.tel}`}><Phone size={16} /> Gọi {site.phone}</a>
+        </div>
+        <a className="text-link" href="/chinh-sach/chinh-sach-dich-vu/">Xem chính sách đổi, hủy lịch <ArrowUpRight size={16} /></a>
+      </div>
+      <BookingForm services={services} messenger={site.messenger} />
+    </div>
+  </main>;
+}
