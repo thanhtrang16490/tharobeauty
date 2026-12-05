@@ -271,3 +271,11 @@ figure{margin:0}
 @media (max-width: 380px) {
   .price-groups th, .price-groups td { padding-inline: 6px; font-size: 13px; }
 }
+
+.content-page { min-height: 55vh; }
+.content-page h1 { font-size: clamp(2.6rem, 6.3vw, 5.4rem); }
+.content-page .service h2, .content-page .opening-menu h2 { font-size: clamp(1.55rem, 2.7vw, 2.3rem); }
+.content-page .opening { margin-bottom: clamp(35px, 6vw, 78px); }
+.home-page-links { display: flex; flex-wrap: wrap; gap: 10px 22px; padding-bottom: clamp(28px, 4vw, 52px); }
+.home-page-links a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 0; color: var(--brand-dark); font-weight: 600; font-size: 13px; }
+.home-page-links a:hover { text-decoration: underline; text-underline-offset: 4px; }

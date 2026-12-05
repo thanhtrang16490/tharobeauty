@@ -12,7 +12,7 @@ export default function BookingPage() {
   const services = site.services.map(({ slug, title }) => ({ slug, title }));
 
   return <main id="noi-dung" className="shell booking">
-    <a className="text-link" href="/#dich-vu"><ArrowLeft size={17} /> Xem dịch vụ</a>
+    <a className="text-link" href="/dich-vu/"><ArrowLeft size={17} /> Xem dịch vụ</a>
     <div className="booking-grid">
       <div>
         <p className="kicker">ĐẶT LỊCH TẠI THARO</p>

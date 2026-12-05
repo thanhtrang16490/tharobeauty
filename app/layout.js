@@ -12,7 +12,7 @@ export const metadata = {
   openGraph: { locale: "vi_VN", type: "website", siteName: site.name, images: ["/images/share.png"] }
 };
 
-const navigation = [["Dịch vụ", "/#dich-vu"], ["Khai trương", "/#khai-truong"], ["Về Tharo", "/#ve-tharo"], ["Câu hỏi", "/#cau-hoi"], ["Liên hệ", "/#lien-he"]];
+const navigation = [["Dịch vụ", "/dich-vu/"], ["Khai trương", "/khai-truong/"], ["Về Tharo", "/ve-tharo/"], ["Câu hỏi", "/cau-hoi/"], ["Liên hệ", "/lien-he/"]];
 const policies = [["Điều khoản sử dụng", "dieu-khoan"], ["Bảo vệ dữ liệu cá nhân", "bao-mat"], ["Đặt lịch, thanh toán và khiếu nại", "chinh-sach-dich-vu"]];
 
 function Logo() {
