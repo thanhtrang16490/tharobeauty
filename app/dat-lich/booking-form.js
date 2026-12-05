@@ -23,6 +23,7 @@ function localClock() {
 }
 
 function formatRange(min, max) {
+  if (min === 0 && max === 0) return "Miễn phí";
   return min === max ? formatPrice(min) : `${formatPrice(min)} – ${formatPrice(max)}`;
 }
 
@@ -33,7 +34,7 @@ export default function BookingForm({ services, timeSlots, messenger }) {
   const [time, setTime] = useState("");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
-  const options = services.flatMap(service => [{ ...service, title: `${service.title} (tư vấn chung)` }, ...service.items]);
+  const options = services.flatMap(service => [{ ...service, title: `${service.title} (tư vấn chung)`, price: 0 }, ...service.items]);
   const preselected = options.find(service => service.slug === hash)?.slug;
   const chosen = selection ?? (preselected ? [preselected] : []);
   const servicesToBook = options.filter(option => chosen.includes(option.slug));
@@ -131,7 +132,7 @@ export default function BookingForm({ services, timeSlots, messenger }) {
         <legend>Dịch vụ muốn đặt</legend>
         <div className="booking-options">
           {services.map(({ slug, title, items }) => {
-            const groupOptions = [{ slug, title: "Tư vấn chung" }, ...items];
+            const groupOptions = [{ slug, title: "Tư vấn chung", price: 0 }, ...items];
             const count = groupOptions.filter(option => chosen.includes(option.slug)).length;
             return <details className="booking-option-group" key={slug} open={slug === initialGroup}>
               <summary>{title}{count > 0 && <span>{count} đã chọn</span>}</summary>
