@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
-import { ArrowUpRight, Copy } from "lucide-react";
+import { useRef, useState, useSyncExternalStore } from "react";
+import { ArrowUpRight, Copy, Plus, X } from "lucide-react";
 
 function subscribe(listener) {
   window.addEventListener("hashchange", listener);
@@ -22,26 +22,56 @@ function localDate() {
 
 export default function BookingForm({ services, messenger }) {
   const hash = useSyncExternalStore(subscribe, getHash, () => null);
-  const [selection, setSelection] = useState(null);
+  const [rows, setRows] = useState([{ id: 0, value: null }]);
+  const nextRowId = useRef(1);
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
   const options = services.flatMap(service => [service, ...service.items]);
-  const chosen = selection ?? options.find(service => service.slug === hash)?.slug ?? "";
+  const preselected = options.find(service => service.slug === hash)?.slug ?? "";
+  const selectedRows = rows.map(row => ({ ...row, value: row.value ?? preselected }));
+
+  function clearPreview() {
+    setMessage("");
+    setStatus("");
+  }
+
+  function addService() {
+    const id = nextRowId.current++;
+    setRows(current => [...current, { id, value: "" }]);
+    clearPreview();
+  }
+
+  function removeService(id) {
+    setRows(current => current.filter(row => row.id !== id));
+    clearPreview();
+  }
 
   function prepare(event) {
     event.preventDefault();
     const form = event.currentTarget;
     const input = new FormData(form);
     const [year, month, day] = String(input.get("date")).split("-");
-    const service = options.find(item => item.slug === chosen);
-    if (!service) return;
+    const servicesToBook = [...new Set(input.getAll("service"))]
+      .map(slug => options.find(option => option.slug === slug))
+      .filter(Boolean);
+    if (!servicesToBook.length) return;
     if (String(input.get("date")) < localDate()) {
       setStatus("Bạn hãy chọn ngày hôm nay hoặc một ngày sau đó.");
       setMessage("");
       form.elements.namedItem("date").focus();
       return;
     }
-    setMessage(`Chào Tharo Beauty! Mình muốn hỏi lịch ${service.title.toLowerCase()} cho ${input.get("guests")} người vào ${input.get("time")}, ngày ${day}/${month}/${year}. Tharo giúp mình xác nhận khung giờ và báo giá nhé.`);
+    const serviceList = servicesToBook.map(({ title }) => `- ${title}`).join("\n");
+    const notes = String(input.get("notes")).trim();
+    const lines = [
+      "Chào Tharo Beauty! Mình muốn hỏi lịch các dịch vụ sau:",
+      serviceList,
+      `Ngày giờ mong muốn: ${input.get("time")}, ngày ${day}/${month}/${year}.`,
+      `Tổng số khách: ${input.get("guests")}.`,
+      notes && `Ghi chú: ${notes}`,
+      "Tharo giúp mình xác nhận khung giờ, thời lượng dự kiến và tổng chi phí nhé.",
+    ];
+    setMessage(lines.filter(Boolean).join("\n"));
     setStatus("Đã soạn tin nhắn. Bạn có thể sao chép và gửi qua Messenger.");
   }
 
@@ -55,27 +85,44 @@ export default function BookingForm({ services, messenger }) {
   }
 
   return <div className="booking-card">
-    <form onSubmit={prepare} onChange={() => { setMessage(""); setStatus(""); }}>
-      <label htmlFor="visit-service">Dịch vụ</label>
-      <select id="visit-service" name="service" value={chosen} onChange={event => setSelection(event.target.value)} required>
-        <option value="">Chọn dịch vụ</option>
-        {services.map(({ slug, title, items }) => <optgroup key={slug} label={title}>
-          <option value={slug}>{title} (tư vấn chung)</option>
-          {items.map(item => <option key={item.slug} value={item.slug}>{item.title}</option>)}
-        </optgroup>)}
-      </select>
+    <form onSubmit={prepare} onChange={clearPreview}>
+      <fieldset className="booking-service-list">
+        <legend>Dịch vụ muốn đặt</legend>
+        {selectedRows.map(({ id, value }, index) => {
+          const unavailable = new Set(selectedRows.filter(row => row.id !== id).map(row => row.value));
+          return <div className="booking-service" key={id}>
+            <label htmlFor={`visit-service-${id}`}>Dịch vụ {index + 1}</label>
+            <div className="booking-service-controls">
+              <select id={`visit-service-${id}`} name="service" value={value} onChange={event => {
+                const nextValue = event.target.value;
+                setRows(current => current.map(row => row.id === id ? { id, value: nextValue } : row));
+              }} required>
+                <option value="">Chọn dịch vụ</option>
+                {services.map(({ slug, title, items }) => <optgroup key={slug} label={title}>
+                  <option value={slug} disabled={unavailable.has(slug)}>{title} (tư vấn chung)</option>
+                  {items.map(item => <option key={item.slug} value={item.slug} disabled={unavailable.has(item.slug)}>{item.title}</option>)}
+                </optgroup>)}
+              </select>
+              {rows.length > 1 && <button type="button" className="booking-remove" onClick={() => removeService(id)} aria-label={`Bỏ dịch vụ ${index + 1}`}><X size={18} aria-hidden="true" /></button>}
+            </div>
+          </div>;
+        })}
+        <button className="text-link booking-add" type="button" onClick={addService} disabled={rows.length >= options.length}><Plus size={17} aria-hidden="true" /> Thêm dịch vụ</button>
+      </fieldset>
       <div className="booking-fields">
         <div><label htmlFor="visit-date">Ngày mong muốn</label><input id="visit-date" name="date" type="date" required /></div>
         <div><label htmlFor="visit-time">Giờ mong muốn</label><input id="visit-time" name="time" type="time" required /></div>
       </div>
-      <label htmlFor="visit-guests">Số khách</label>
+      <label htmlFor="visit-guests">Tổng số khách</label>
       <input id="visit-guests" name="guests" type="number" min="1" defaultValue="1" required />
+      <label htmlFor="visit-notes">Ghi chú cho tiệm (không bắt buộc)</label>
+      <textarea id="visit-notes" name="notes" rows={3} maxLength={300} placeholder="Ví dụ: một người làm móng, người còn lại gội đầu." />
       <button className="button" type="submit" disabled={hash === null}>Soạn tin nhắn</button>
     </form>
     <p className="booking-status" role="status">{status}</p>
     {message && <div className="booking-message">
       <label htmlFor="visit-message">Tin nhắn để gửi cho Tharo</label>
-      <textarea id="visit-message" value={message} readOnly rows={4} />
+      <textarea id="visit-message" value={message} readOnly rows={7} />
       <button className="text-link" type="button" onClick={copy}><Copy size={16} /> Sao chép tin nhắn</button>
     </div>}
     <a className="text-link" href={messenger} target="_blank" rel="noopener noreferrer">Mở Messenger <ArrowUpRight size={16} /></a>

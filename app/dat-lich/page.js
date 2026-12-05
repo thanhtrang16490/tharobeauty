@@ -23,7 +23,7 @@ export default function BookingPage() {
       <div>
         <p className="kicker">ĐẶT LỊCH TẠI THARO</p>
         <h1>Chọn giờ<br /><em>ghé tiệm.</em></h1>
-        <p className="lead">Soạn yêu cầu, sao chép rồi gửi qua Messenger. Tharo sẽ kiểm tra lịch và báo giá trước khi bạn xác nhận.</p>
+        <p className="lead">Chọn một hoặc nhiều dịch vụ trong cùng một lượt ghé. Soạn yêu cầu rồi gửi qua Messenger để Tharo xác nhận lịch và báo giá.</p>
         <div className="booking-contact">
           <p><MapPin size={18} /> {site.address}</p>
           <a className="text-link" href={`tel:${site.tel}`}><Phone size={16} /> Gọi {site.phone}</a>
