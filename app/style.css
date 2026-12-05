@@ -338,3 +338,5 @@ figure{margin:0}
 .booking-card .booking-remove { display: grid; flex: 0 0 44px; place-items: center; min-height: 48px; border: 1px solid var(--line); border-radius: 4px; color: var(--brand-dark); background: var(--paper); }
 .booking-card .booking-remove:hover { border-color: var(--brand); }
 .booking-card .booking-add { min-height: 40px; }
+
+.booking-slot-note { font-size: 12px; color: var(--muted); margin: 8px 0 12px; }

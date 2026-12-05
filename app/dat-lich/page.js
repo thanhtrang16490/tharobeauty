@@ -9,6 +9,19 @@ export const metadata = {
   alternates: { canonical: "/dat-lich/" }
 };
 
+function getTimeSlots({ first, last, intervalMinutes }) {
+  const toMinutes = value => {
+    const [hours, minutes] = value.split(":").map(Number);
+    return hours * 60 + minutes;
+  };
+  const firstMinute = toMinutes(first);
+  const lastMinute = toMinutes(last);
+  return Array.from({ length: Math.floor((lastMinute - firstMinute) / intervalMinutes) + 1 }, (_, index) => {
+    const value = firstMinute + index * intervalMinutes;
+    return [Math.floor(value / 60), value % 60].map(part => String(part).padStart(2, "0")).join(":");
+  });
+}
+
 export default function BookingPage() {
   const services = site.services.map(({ slug, title }) => ({
     slug,
@@ -30,7 +43,7 @@ export default function BookingPage() {
         </div>
         <a className="text-link" href="/chinh-sach/chinh-sach-dich-vu/">Xem chính sách đổi, hủy lịch <ArrowUpRight size={16} /></a>
       </div>
-      <BookingForm services={services} messenger={site.messenger} />
+      <BookingForm services={services} timeSlots={getTimeSlots(site.bookingSlots)} messenger={site.messenger} />
     </div>
   </main>;
 }

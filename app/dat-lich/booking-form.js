@@ -12,23 +12,29 @@ function getHash() {
   return window.location.hash.slice(1);
 }
 
-function localDate() {
+function localClock() {
   const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Ho_Chi_Minh", year: "numeric", month: "2-digit", day: "2-digit"
+    timeZone: "Asia/Ho_Chi_Minh", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23"
   }).formatToParts(new Date());
   const value = type => parts.find(part => part.type === type).value;
-  return `${value("year")}-${value("month")}-${value("day")}`;
+  return { date: `${value("year")}-${value("month")}-${value("day")}`, time: `${value("hour")}:${value("minute")}` };
 }
 
-export default function BookingForm({ services, messenger }) {
+export default function BookingForm({ services, timeSlots, messenger }) {
   const hash = useSyncExternalStore(subscribe, getHash, () => null);
   const [rows, setRows] = useState([{ id: 0, value: null }]);
   const nextRowId = useRef(1);
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
   const options = services.flatMap(service => [service, ...service.items]);
   const preselected = options.find(service => service.slug === hash)?.slug ?? "";
   const selectedRows = rows.map(row => ({ ...row, value: row.value ?? preselected }));
+
+  const clock = hash === null ? null : localClock();
+  const availableSlots = date === clock?.date ? timeSlots.filter(slot => slot > clock.time) : timeSlots;
 
   function clearPreview() {
     setMessage("");
@@ -55,10 +61,28 @@ export default function BookingForm({ services, messenger }) {
       .map(slug => options.find(option => option.slug === slug))
       .filter(Boolean);
     if (!servicesToBook.length) return;
-    if (String(input.get("date")) < localDate()) {
+    const customer = String(input.get("customer")).trim();
+    const phone = String(input.get("phone")).trim();
+    if (!customer || !/^\+?[0-9]{8,15}$/.test(phone.replace(/[ ().-]/g, ""))) {
+      setStatus(customer ? "Vui lòng nhập số điện thoại hợp lệ." : "Vui lòng nhập họ và tên.");
+      setMessage("");
+      form.elements.namedItem(customer ? "phone" : "customer").focus();
+      return;
+    }
+    const current = localClock();
+    const requestedDate = String(input.get("date"));
+    const requestedTime = String(input.get("time"));
+    if (requestedDate < current.date) {
       setStatus("Bạn hãy chọn ngày hôm nay hoặc một ngày sau đó.");
       setMessage("");
       form.elements.namedItem("date").focus();
+      return;
+    }
+    if (!timeSlots.includes(requestedTime) || (requestedDate === current.date && requestedTime <= current.time)) {
+      setStatus("Khung giờ này đã qua. Bạn hãy chọn khung giờ khác.");
+      setMessage("");
+      setTime("");
+      form.elements.namedItem("time").focus();
       return;
     }
     const serviceList = servicesToBook.map(({ title }) => `- ${title}`).join("\n");
@@ -66,6 +90,8 @@ export default function BookingForm({ services, messenger }) {
     const lines = [
       "Chào Tharo Beauty! Mình muốn hỏi lịch các dịch vụ sau:",
       serviceList,
+      `Họ và tên: ${customer}.`,
+      `Số điện thoại: ${phone}.`,
       `Ngày giờ mong muốn: ${input.get("time")}, ngày ${day}/${month}/${year}.`,
       `Tổng số khách: ${input.get("guests")}.`,
       notes && `Ghi chú: ${notes}`,
@@ -110,14 +136,29 @@ export default function BookingForm({ services, messenger }) {
         <button className="text-link booking-add" type="button" onClick={addService} disabled={rows.length >= options.length}><Plus size={17} aria-hidden="true" /> Thêm dịch vụ</button>
       </fieldset>
       <div className="booking-fields">
-        <div><label htmlFor="visit-date">Ngày mong muốn</label><input id="visit-date" name="date" type="date" required /></div>
-        <div><label htmlFor="visit-time">Giờ mong muốn</label><input id="visit-time" name="time" type="time" required /></div>
+        <div><label htmlFor="visit-customer">Họ và tên</label><input id="visit-customer" name="customer" autoComplete="name" maxLength={80} required /></div>
+        <div><label htmlFor="visit-phone">Số điện thoại</label><input id="visit-phone" name="phone" type="tel" autoComplete="tel" maxLength={24} required /></div>
       </div>
+      <div className="booking-fields">
+        <div><label htmlFor="visit-date">Ngày mong muốn</label><input id="visit-date" name="date" type="date" min={clock?.date} value={date} onInput={event => {
+          setDate(event.target.value);
+          setTime("");
+        }} required /></div>
+        <div>
+          <label htmlFor="visit-time">Khung giờ mong muốn</label>
+          <select id="visit-time" name="time" value={time} onChange={event => setTime(event.target.value)} disabled={!date || !availableSlots.length} required>
+            <option value="">Chọn khung giờ</option>
+            {availableSlots.map(slot => <option key={slot} value={slot}>{slot}</option>)}
+          </select>
+        </div>
+      </div>
+      {date && !availableSlots.length && <p className="booking-slot-note" role="status">Hôm nay đã hết khung giờ đề nghị. Bạn hãy chọn ngày khác.</p>}
       <label htmlFor="visit-guests">Tổng số khách</label>
       <input id="visit-guests" name="guests" type="number" min="1" defaultValue="1" required />
       <label htmlFor="visit-notes">Ghi chú cho tiệm (không bắt buộc)</label>
       <textarea id="visit-notes" name="notes" rows={3} maxLength={300} placeholder="Ví dụ: một người làm móng, người còn lại gội đầu." />
-      <button className="button" type="submit" disabled={hash === null}>Soạn tin nhắn</button>
+      <button className="button" type="submit" disabled={hash === null || (Boolean(date) && !availableSlots.length)}>Soạn tin nhắn</button>
+      <p className="booking-slot-note">Thông tin được dùng để soạn tin nhắn trên thiết bị. Tharo chỉ nhận khi bạn chủ động gửi qua Messenger.</p>
     </form>
     <p className="booking-status" role="status">{status}</p>
     {message && <div className="booking-message">
