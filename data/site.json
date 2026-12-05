@@ -26,7 +26,91 @@
       ],
       "summary": "Dáng móng · Màu sơn · Trang trí",
       "openingPrice": 89000,
-      "openingOffer": "Đi 2 người làm móng, tặng thiết kế 1 móng bất kỳ."
+      "openingOffer": "Đi 2 người làm móng, tặng thiết kế 1 móng bất kỳ.",
+      "priceGroups": [
+        {
+          "title": "Chăm sóc và sơn móng",
+          "items": [
+            {
+              "name": "Nhặt da, sửa móng",
+              "price": 40000
+            },
+            {
+              "name": "Sơn gel",
+              "price": 70000
+            },
+            {
+              "name": "Sơn thạch",
+              "price": 70000
+            },
+            {
+              "name": "Sơn nhũ",
+              "price": 80000
+            },
+            {
+              "name": "Sơn trắng Hàn",
+              "price": 80000
+            },
+            {
+              "name": "Cứng móng",
+              "price": 40000,
+              "maxPrice": 50000
+            }
+          ]
+        },
+        {
+          "title": "Trang trí móng",
+          "items": [
+            {
+              "name": "Tráng gương, ombré, mắt mèo, French",
+              "price": 7000,
+              "maxPrice": 10000
+            },
+            {
+              "name": "Ẩn nhũ, ẩn xà cừ, loang",
+              "price": 10000,
+              "maxPrice": 30000
+            },
+            {
+              "name": "Nặn nổi",
+              "price": 15000,
+              "maxPrice": 25000
+            },
+            {
+              "name": "Đính đá, đính charm",
+              "price": 15000,
+              "maxPrice": 30000
+            }
+          ]
+        },
+        {
+          "title": "Nối, đắp móng và chăm sóc chân",
+          "items": [
+            {
+              "name": "Úp móng",
+              "price": 90000
+            },
+            {
+              "name": "Úp base",
+              "price": 100000
+            },
+            {
+              "name": "Đắp gel",
+              "price": 230000,
+              "note": "Chưa bao gồm sơn."
+            },
+            {
+              "name": "Dual form",
+              "price": 230000
+            },
+            {
+              "name": "Chà gót, dưỡng ẩm và dưỡng trắng chân",
+              "price": 150000
+            }
+          ]
+        }
+      ],
+      "priceNote": "Vui lòng hỏi Tharo cách tính phí trang trí theo mẫu và số móng trước khi làm."
     },
     {
       "slug": "noi-mi",
@@ -34,30 +118,188 @@
       "label": "LASH",
       "image": "/images/noi-mi.webp",
       "alt": "Mẫu mi Douyin với các cụm mi tách nét",
-      "description": "Tạo điểm nhấn cho dáng mắt với kiểu mi Douyin tách nét. Tharo tư vấn độ dài, độ cong và độ đậm theo hiệu ứng bạn muốn.",
+      "description": "Chọn kiểu nối mi từ Classic, Baby Doll đến Anime và Fox Eye. Có các lựa chọn mix thêm, mi thiết kế, uốn mi, dặm và tháo mi.",
       "details": [
         "Trao đổi về dáng mắt và hiệu ứng mi bạn mong muốn.",
         "Báo cho tiệm trước nếu mắt dễ kích ứng hoặc từng phản ứng với keo nối mi.",
         "Hỏi kỹ thuật viên cách chăm sóc mi sau khi thực hiện."
       ],
-      "summary": "Tư vấn dáng mi · Mi Douyin",
+      "summary": "Nối mi · Uốn mi · Dặm và tháo mi",
       "openingPrice": 159000,
-      "openingOffer": "Đi 2 người nối mi, tặng mi dưới."
+      "openingOffer": "Đi 2 người nối mi, tặng mi dưới.",
+      "priceGroups": [
+        {
+          "title": "Kiểu nối mi",
+          "items": [
+            {
+              "name": "Classic",
+              "price": 160000
+            },
+            {
+              "name": "Baby Doll",
+              "price": 180000
+            },
+            {
+              "name": "Anime",
+              "price": 180000
+            },
+            {
+              "name": "Mắt ướt",
+              "price": 180000
+            },
+            {
+              "name": "Katun",
+              "price": 180000
+            },
+            {
+              "name": "Mi em bé",
+              "price": 190000
+            },
+            {
+              "name": "Đuôi cá",
+              "price": 180000
+            },
+            {
+              "name": "Fox Eye",
+              "price": 180000
+            }
+          ]
+        },
+        {
+          "title": "Mix thêm",
+          "items": [
+            {
+              "name": "Lông thỏ",
+              "price": 30000
+            },
+            {
+              "name": "Tàng hình",
+              "price": 30000
+            },
+            {
+              "name": "Lông vũ",
+              "price": 30000
+            },
+            {
+              "name": "Douyin",
+              "price": 40000
+            },
+            {
+              "name": "Hoa nhỏ",
+              "price": 40000
+            },
+            {
+              "name": "Mi màu",
+              "price": 20000
+            },
+            {
+              "name": "Đa tầng",
+              "price": 40000
+            },
+            {
+              "name": "Mi dưới",
+              "price": 30000,
+              "maxPrice": 50000
+            }
+          ]
+        },
+        {
+          "title": "Thiết kế và chăm sóc mi",
+          "items": [
+            {
+              "name": "Mi thiết kế",
+              "price": 200000,
+              "note": "Chưa cộng chất liệu."
+            },
+            {
+              "name": "Uốn mi phủ collagen và phủ đen",
+              "price": 170000,
+              "maxPrice": 200000
+            },
+            {
+              "name": "Tháo mi",
+              "price": 20000
+            },
+            {
+              "name": "Dặm mi",
+              "price": 80000,
+              "maxPrice": 100000
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "goi-dau",
-      "title": "Gội đầu dược liệu",
+      "title": "Gội đầu và dưỡng sinh",
       "label": "HAIR WASH",
       "image": "/images/goi-dau.webp",
       "alt": "Minh họa gội đầu thư giãn tại bồn gội",
-      "description": "Một khoảng nghỉ sau ngày bận rộn với dịch vụ gội đầu bằng dầu dược liệu. Nhắn Tharo để hỏi lựa chọn dịch vụ và thời gian phù hợp.",
+      "description": "Chọn gội bằng dầu thường, dầu cặp dược liệu hoặc một trong ba gói dưỡng sinh. Xem thêm các dịch vụ chăm sóc mặt và chân tóc.",
       "details": [
         "Trao đổi trước nếu da đầu nhạy cảm với thành phần của sản phẩm.",
         "Liên hệ tiệm để xác nhận thời lượng, nội dung và giá dịch vụ."
       ],
-      "summary": "Gội bằng dầu dược liệu",
+      "summary": "Gội thường · Dầu dược liệu · Dưỡng sinh",
       "openingPrice": 49000,
-      "openingOffer": "Gội đầu, tặng thêm 5 phút massage."
+      "openingOffer": "Gội đầu, tặng thêm 5 phút massage.",
+      "priceGroups": [
+        {
+          "title": "Gội đầu và dưỡng sinh",
+          "items": [
+            {
+              "name": "Gội bằng dầu thường",
+              "price": 50000
+            },
+            {
+              "name": "Gội bằng dầu cặp dược liệu",
+              "price": 60000,
+              "maxPrice": 70000
+            },
+            {
+              "name": "Gội dưỡng sinh cơ bản",
+              "price": 150000
+            },
+            {
+              "name": "Gội dưỡng sinh thư giãn",
+              "price": 200000
+            },
+            {
+              "name": "Gội dưỡng sinh chuyên sâu",
+              "price": 300000
+            }
+          ]
+        },
+        {
+          "title": "Dịch vụ khác",
+          "items": [
+            {
+              "name": "Rửa mặt",
+              "price": 10000
+            },
+            {
+              "name": "Tẩy da chết",
+              "price": 10000
+            },
+            {
+              "name": "Đắp mặt và massage mặt",
+              "price": 30000
+            },
+            {
+              "name": "Cạo lông mày",
+              "price": 5000
+            },
+            {
+              "name": "Cạo lông mặt",
+              "price": 5000
+            },
+            {
+              "name": "Tẩy da chết chân tóc",
+              "price": 50000
+            }
+          ]
+        }
+      ]
     }
   ],
   "faq": [
@@ -67,7 +309,7 @@
     ],
     [
       "Làm sao để biết giá hiện tại?",
-      "Liên hệ Tharo để nhận báo giá theo dịch vụ và mẫu bạn chọn. Tiệm trao đổi tổng chi phí trước khi thực hiện."
+      "Xem bảng giá trên từng trang dịch vụ. Với các mức giá theo khoảng, mẫu thiết kế hoặc phần làm thêm, hãy liên hệ Tharo để xác nhận tổng chi phí trước khi đặt lịch."
     ],
     [
       "Có thể gửi mẫu móng hoặc mẫu mi trước không?",

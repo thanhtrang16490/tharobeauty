@@ -253,3 +253,21 @@ figure{margin:0}
   .hero-controls .text-link{font-size:12px}
   .slide-controls .slide-dot{width:26px}
 }
+
+.service-prices { margin-top: clamp(36px, 6vw, 72px); }
+.price-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.price-groups table { width: 100%; border-collapse: collapse; }
+.price-groups caption { padding: 12px; background: var(--pink); color: var(--brand-dark); font-weight: 600; text-align: left; }
+.price-groups th, .price-groups td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.price-groups th[scope="row"] { font-weight: 400; }
+.price-groups td, .price-groups th:last-child { text-align: right; }
+.price-groups th[scope="row"] { text-align: left; }
+.price-groups td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.price-groups small { display: block; color: var(--muted); }
+.price-note { margin-top: 14px; color: var(--muted); }
+@media (max-width: 740px) {
+  .price-groups { grid-template-columns: 1fr; }
+}
+@media (max-width: 380px) {
+  .price-groups th, .price-groups td { padding-inline: 6px; font-size: 13px; }
+}

@@ -31,13 +31,13 @@ export default function Home() {
 
     <section className="service-section" id="dich-vu">
       <div className="shell">
-        <div className="section-head"><div><p className="kicker">DỊCH VỤ</p><h2>Dịch vụ tại Tharo</h2></div><p>Đổi một bộ móng, chọn kiểu mi hoặc ghé gội đầu thư giãn. Tharo báo giá theo lựa chọn của bạn.</p></div>
+        <div className="section-head"><div><p className="kicker">DỊCH VỤ</p><h2>Dịch vụ tại Tharo</h2></div><p>Đổi một bộ móng, chọn kiểu mi hoặc ghé gội đầu thư giãn. Xem bảng giá theo từng dịch vụ để chọn gói phù hợp.</p></div>
         <div className="service-grid">
           {site.services.map(service => <article className="service" key={service.slug}>
             <a href={`/dich-vu/${service.slug}/`} className="service-picture" aria-label={`Xem dịch vụ ${service.title}`}><ServiceImage service={service} sizes="(max-width: 740px) 92vw, (max-width: 1100px) 29vw, 390px" /></a>
             <p className="kicker">{service.label}</p><h3>{service.title}</h3><span className="service-summary">{service.summary}</span><p>{service.description}</p>
             <div className="service-actions">
-              <a className="text-link" href={`/dich-vu/${service.slug}/`} aria-label={`Xem chi tiết ${service.title}`}>Xem chi tiết</a>
+              <a className="text-link" href={`/dich-vu/${service.slug}/#bang-gia`} aria-label={`Xem bảng giá ${service.title}`}>Xem bảng giá</a>
               <a className="service-book" href={`/dat-lich/#${service.slug}`} aria-label={`Đặt lịch ${service.title}`}>Đặt lịch <ArrowUpRight size={15} aria-hidden="true" /></a>
             </div>
           </article>)}
