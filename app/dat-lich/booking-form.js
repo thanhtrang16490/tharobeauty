@@ -25,14 +25,15 @@ export default function BookingForm({ services, messenger }) {
   const [selection, setSelection] = useState(null);
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
-  const chosen = selection ?? services.find(service => service.slug === hash)?.slug ?? "";
+  const options = services.flatMap(service => [service, ...service.items]);
+  const chosen = selection ?? options.find(service => service.slug === hash)?.slug ?? "";
 
   function prepare(event) {
     event.preventDefault();
     const form = event.currentTarget;
     const input = new FormData(form);
     const [year, month, day] = String(input.get("date")).split("-");
-    const service = services.find(item => item.slug === chosen);
+    const service = options.find(item => item.slug === chosen);
     if (!service) return;
     if (String(input.get("date")) < localDate()) {
       setStatus("Bạn hãy chọn ngày hôm nay hoặc một ngày sau đó.");
@@ -58,7 +59,10 @@ export default function BookingForm({ services, messenger }) {
       <label htmlFor="visit-service">Dịch vụ</label>
       <select id="visit-service" name="service" value={chosen} onChange={event => setSelection(event.target.value)} required>
         <option value="">Chọn dịch vụ</option>
-        {services.map(({ slug, title }) => <option key={slug} value={slug}>{title}</option>)}
+        {services.map(({ slug, title, items }) => <optgroup key={slug} label={title}>
+          <option value={slug}>{title} (tư vấn chung)</option>
+          {items.map(item => <option key={item.slug} value={item.slug}>{item.title}</option>)}
+        </optgroup>)}
       </select>
       <div className="booking-fields">
         <div><label htmlFor="visit-date">Ngày mong muốn</label><input id="visit-date" name="date" type="date" required /></div>

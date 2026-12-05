@@ -22,7 +22,7 @@ export default async function Service({ params }) {
       <div><p className="kicker">{service.label}</p><h1>{service.title}</h1><p className="lead">{service.description}</p><h2>Trước khi ghé</h2><ul>{service.details.map(line => <li key={line}>{line}</li>)}</ul><div className="actions"><a className="button" href={`/dat-lich/#${service.slug}`}>Đặt lịch <ArrowUpRight size={17} /></a><a className="text-link" href="#bang-gia">Xem bảng giá</a><a className="text-link" href={`tel:${site.tel}`}>Gọi {site.phone}</a></div></div>
       <figure><div className="detail-image"><ServiceImage service={service} priority sizes="(max-width: 740px) 92vw, 45vw" /></div><figcaption>Ảnh minh họa dịch vụ.</figcaption></figure>
     </div>
-    <ServicePrices groups={service.priceGroups} note={service.priceNote} />
+    <ServicePrices category={service.slug} groups={service.priceGroups} note={service.priceNote} />
     <aside className="opening-detail" aria-label="Thông tin khai trương">
       <p className="kicker">THÔNG TIN KHAI TRƯƠNG · {site.opening.date}</p>
       <p>Giá khai trương từ <strong>{formatPrice(service.openingPrice)}</strong>. {service.openingOffer}</p>

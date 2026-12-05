@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowUpRight, MapPin, Phone } from "lucide-react";
+import { serviceDetails } from "../service-catalog";
 import site from "../../data/site.json";
 import BookingForm from "./booking-form";
 
@@ -9,7 +10,12 @@ export const metadata = {
 };
 
 export default function BookingPage() {
-  const services = site.services.map(({ slug, title }) => ({ slug, title }));
+  const services = site.services.map(({ slug, title }) => ({
+    slug,
+    title,
+    items: serviceDetails.filter(entry => entry.category.slug === slug)
+      .map(({ bookingKey, item }) => ({ slug: bookingKey, title: item.name })),
+  }));
 
   return <main id="noi-dung" className="shell booking">
     <a className="text-link" href="/dich-vu/"><ArrowLeft size={17} /> Xem dịch vụ</a>

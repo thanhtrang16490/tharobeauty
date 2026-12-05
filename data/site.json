@@ -33,29 +33,93 @@
           "items": [
             {
               "name": "Nhặt da, sửa móng",
-              "price": 40000
+              "price": 40000,
+              "slug": "nhat-da-sua-mong",
+              "description": "Nhặt da quanh móng và sửa dáng để bàn tay trông gọn gàng.",
+              "faq": [
+                [
+                  "Có cần sơn móng không?",
+                  "Bạn có thể đặt lịch nhặt da và sửa móng riêng."
+                ]
+              ],
+              "image": "/images/dich-vu/lam-mong/nhat-da-sua-mong.webp",
+              "process": [
+                "Kiểm tra móng và vùng da quanh móng.",
+                "Thống nhất độ dài và dáng móng rồi nhặt da, sửa dáng.",
+                "Kiểm tra các cạnh móng và vùng da quanh móng sau khi làm."
+              ]
             },
             {
               "name": "Sơn gel",
-              "price": 70000
+              "price": 70000,
+              "slug": "son-gel",
+              "description": "Lớp sơn bóng cho khách thích màu sắc rõ và bề mặt mịn.",
+              "faq": [
+                [
+                  "Có thể chọn màu trước không?",
+                  "Gửi tông màu hoặc ảnh mẫu qua Messenger để tiệm tư vấn."
+                ]
+              ],
+              "image": "/images/dich-vu/lam-mong/son-gel.webp"
             },
             {
               "name": "Sơn thạch",
-              "price": 70000
+              "price": 70000,
+              "slug": "son-thach",
+              "description": "Sắc sơn trong nhẹ, lên màu kiểu thạch và để lộ độ trong của nền móng.",
+              "faq": [
+                [
+                  "Sơn thạch khác sơn gel màu đặc thế nào?",
+                  "Sơn thạch có độ trong rõ hơn. Bạn có thể xem mẫu màu trước khi chọn."
+                ]
+              ],
+              "image": "/images/dich-vu/lam-mong/son-thach.webp"
             },
             {
               "name": "Sơn nhũ",
-              "price": 80000
+              "price": 80000,
+              "slug": "son-nhu",
+              "description": "Hạt nhũ tạo ánh lấp lánh, hợp với bộ móng một màu hoặc làm điểm nhấn.",
+              "faq": [
+                [
+                  "Nhũ có thể chỉ sơn vài móng không?",
+                  "Bạn có thể trao đổi số móng muốn làm nhũ để tiệm báo giá."
+                ]
+              ],
+              "image": "/images/dich-vu/lam-mong/son-nhu.webp"
             },
             {
               "name": "Sơn trắng Hàn",
-              "price": 80000
+              "price": 80000,
+              "slug": "son-trang-han",
+              "description": "Tông trắng theo phong cách Hàn, dễ phối với thiết kế nhẹ nhàng.",
+              "faq": [
+                [
+                  "Có thể xem mẫu trắng trước khi sơn không?",
+                  "Có, hãy trao đổi độ trắng và độ trong mong muốn với tiệm."
+                ]
+              ],
+              "image": "/images/dich-vu/lam-mong/son-trang-han.webp"
             },
             {
               "name": "Cứng móng",
               "price": 40000,
-              "maxPrice": 50000
+              "maxPrice": 50000,
+              "slug": "cung-mong",
+              "description": "Thêm lớp gia cố cho móng, phù hợp khi muốn bề mặt móng chắc hơn.",
+              "faq": [
+                [
+                  "Cần chọn loại gia cố nào?",
+                  "Tharo sẽ xem tình trạng móng và tư vấn mức giá trong khoảng niêm yết."
+                ]
+              ],
+              "image": "/images/dich-vu/lam-mong/cung-mong.webp"
             }
+          ],
+          "process": [
+            "Kiểm tra móng và phần da quanh móng.",
+            "Thống nhất dáng, màu hoặc lớp gia cố theo dịch vụ đã chọn.",
+            "Thực hiện và kiểm tra lại bề mặt móng trước khi kết thúc."
           ]
         },
         {
@@ -64,23 +128,64 @@
             {
               "name": "Tráng gương, ombré, mắt mèo, French",
               "price": 7000,
-              "maxPrice": 10000
+              "maxPrice": 10000,
+              "slug": "trang-guong-ombre-mat-meo-french",
+              "description": "Bốn lựa chọn hiệu ứng: ánh tráng gương, chuyển màu ombré, vệt sáng mắt mèo hoặc viền French.",
+              "faq": [
+                [
+                  "Có thể phối nhiều hiệu ứng cùng một bộ không?",
+                  "Gửi ảnh tham khảo và số móng cần trang trí để tiệm báo giá theo mẫu."
+                ]
+              ],
+              "image": "/images/dich-vu/lam-mong/trang-guong-ombre-mat-meo-french.webp"
             },
             {
               "name": "Ẩn nhũ, ẩn xà cừ, loang",
               "price": 10000,
-              "maxPrice": 30000
+              "maxPrice": 30000,
+              "slug": "an-nhu-an-xa-cu-loang",
+              "description": "Hiệu ứng chiều sâu từ nhũ, xà cừ hoặc vệt màu loang.",
+              "faq": [
+                [
+                  "Mẫu tham khảo giúp ích gì?",
+                  "Ảnh mẫu giúp trao đổi độ lấp lánh, tông màu và vị trí chi tiết trên từng móng."
+                ]
+              ],
+              "image": "/images/dich-vu/lam-mong/an-nhu-an-xa-cu-loang.webp"
             },
             {
               "name": "Nặn nổi",
               "price": 15000,
-              "maxPrice": 25000
+              "maxPrice": 25000,
+              "slug": "nan-noi",
+              "description": "Chi tiết trang trí nổi tạo chiều sâu và điểm nhấn trên nền móng.",
+              "faq": [
+                [
+                  "Có thể chọn kích thước họa tiết không?",
+                  "Trao đổi kích thước và vị trí trước khi làm, nhất là nếu bạn muốn móng dễ dùng hằng ngày."
+                ]
+              ],
+              "image": "/images/dich-vu/lam-mong/nan-noi.webp"
             },
             {
               "name": "Đính đá, đính charm",
               "price": 15000,
-              "maxPrice": 30000
+              "maxPrice": 30000,
+              "slug": "dinh-da-dinh-charm",
+              "description": "Dùng đá hoặc charm để nhấn vào một vài móng hoặc hoàn thiện thiết kế.",
+              "faq": [
+                [
+                  "Giá có phụ thuộc loại charm không?",
+                  "Hãy gửi ảnh và số lượng để Tharo xác nhận giá theo mẫu."
+                ]
+              ],
+              "image": "/images/dich-vu/lam-mong/dinh-da-dinh-charm.webp"
             }
+          ],
+          "process": [
+            "Xem ảnh mẫu và chọn hiệu ứng, chi tiết trang trí hoặc số móng cần làm.",
+            "Xác nhận chi phí rồi thực hiện trên nền móng đã thống nhất.",
+            "Kiểm tra vị trí và độ hoàn thiện của các chi tiết."
           ]
         },
         {
@@ -88,25 +193,80 @@
           "items": [
             {
               "name": "Úp móng",
-              "price": 90000
+              "price": 90000,
+              "slug": "up-mong",
+              "description": "Úp móng để thay đổi chiều dài hoặc dáng trước khi hoàn thiện bộ móng.",
+              "faq": [
+                [
+                  "Có thể chọn độ dài ngắn tự nhiên không?",
+                  "Có thể trao đổi độ dài theo thói quen sinh hoạt và kiểu móng bạn muốn."
+                ]
+              ],
+              "image": "/images/dich-vu/lam-mong/up-mong.webp"
             },
             {
               "name": "Úp base",
-              "price": 100000
+              "price": 100000,
+              "slug": "up-base",
+              "description": "Úp base theo dáng đã chọn, phù hợp khi cần chuẩn bị bề mặt cho bộ móng mới.",
+              "faq": [
+                [
+                  "Nên chọn úp base hay úp móng?",
+                  "Tharo sẽ xem móng hiện tại và tư vấn lựa chọn theo dáng và chiều dài mong muốn."
+                ]
+              ],
+              "image": "/images/dich-vu/lam-mong/up-base.webp"
             },
             {
               "name": "Đắp gel",
               "price": 230000,
-              "note": "Chưa bao gồm sơn."
+              "note": "Chưa bao gồm sơn.",
+              "slug": "dap-gel",
+              "description": "Đắp gel để tạo hoặc điều chỉnh dáng móng. Giá dịch vụ chưa bao gồm sơn.",
+              "faq": [
+                [
+                  "230.000 ₫ đã gồm màu sơn chưa?",
+                  "Giá đắp gel chưa bao gồm sơn. Hãy chốt màu và tổng giá trước khi làm."
+                ]
+              ],
+              "image": "/images/dich-vu/lam-mong/dap-gel.webp"
             },
             {
               "name": "Dual form",
-              "price": 230000
+              "price": 230000,
+              "slug": "dual-form",
+              "description": "Dùng khuôn Dual form để định hình móng gel theo chiều dài và dáng mong muốn.",
+              "faq": [
+                [
+                  "Cần chọn khuôn trước không?",
+                  "Tiệm sẽ trao đổi dáng và chọn khuôn phù hợp khi kiểm tra móng."
+                ]
+              ],
+              "image": "/images/dich-vu/lam-mong/dual-form.webp"
             },
             {
               "name": "Chà gót, dưỡng ẩm và dưỡng trắng chân",
-              "price": 150000
+              "price": 150000,
+              "slug": "cha-got-duong-am-va-duong-trang-chan",
+              "description": "Chăm sóc vùng gót và da chân, kết hợp bước dưỡng ẩm.",
+              "faq": [
+                [
+                  "Có thể đặt riêng dịch vụ chăm sóc chân không?",
+                  "Bạn có thể hỏi khung giờ cho dịch vụ này khi đặt lịch."
+                ]
+              ],
+              "image": "/images/dich-vu/lam-mong/cha-got-duong-am-va-duong-trang-chan.webp",
+              "process": [
+                "Kiểm tra vùng gót và trao đổi mức chăm sóc mong muốn.",
+                "Làm sạch, chăm sóc vùng gót và thực hiện bước dưỡng theo gói đã chọn.",
+                "Kiểm tra lại vùng gót và hỏi cách dưỡng da chân sau buổi hẹn."
+              ]
             }
+          ],
+          "process": [
+            "Trao đổi về dáng móng, chiều dài hoặc vùng gót cần chăm sóc.",
+            "Kiểm tra tình trạng hiện tại và thực hiện theo dịch vụ đã chọn.",
+            "Kiểm tra kết quả và hỏi tiệm về cách chăm sóc tiếp theo."
           ]
         }
       ],
@@ -133,36 +293,113 @@
           "items": [
             {
               "name": "Classic",
-              "price": 160000
+              "price": 160000,
+              "slug": "classic",
+              "description": "Kiểu mi nhẹ, cân đối, phù hợp khi muốn hàng mi trông tự nhiên.",
+              "faq": [
+                [
+                  "Lần đầu nối mi nên nói gì với tiệm?",
+                  "Hãy cho biết độ đậm, độ cong mong muốn và nếu từng nhạy cảm với keo mi."
+                ]
+              ],
+              "image": "/images/dich-vu/noi-mi/classic.webp"
             },
             {
               "name": "Baby Doll",
-              "price": 180000
+              "price": 180000,
+              "slug": "baby-doll",
+              "description": "Kiểu mi tạo điểm nhấn ở vùng giữa mắt theo phong cách búp bê.",
+              "faq": [
+                [
+                  "Có thể chọn Baby Doll nhẹ hơn không?",
+                  "Trao đổi độ dài và độ đậm mong muốn khi tư vấn kiểu mi."
+                ]
+              ],
+              "image": "/images/dich-vu/noi-mi/baby-doll.webp"
             },
             {
               "name": "Anime",
-              "price": 180000
+              "price": 180000,
+              "slug": "anime",
+              "description": "Các cụm mi dài ngắn tách rõ giúp tạo điểm nhấn theo phong cách anime.",
+              "faq": [
+                [
+                  "Có cần mang ảnh mẫu không?",
+                  "Ảnh mẫu giúp chọn độ tách nét và độ đậm sát mong muốn."
+                ]
+              ],
+              "image": "/images/dich-vu/noi-mi/anime.webp"
             },
             {
               "name": "Mắt ướt",
-              "price": 180000
+              "price": 180000,
+              "slug": "mat-uot",
+              "description": "Các cụm mi gom nét tạo hiệu ứng mi ướt, có độ sắc và khoảng hở nhẹ.",
+              "faq": [
+                [
+                  "Mắt ướt khác Anime thế nào?",
+                  "Mắt ướt nhấn vào hiệu ứng gom sợi. Anime thường nhấn vào các cụm dài tách nét."
+                ]
+              ],
+              "image": "/images/dich-vu/noi-mi/mat-uot.webp"
             },
             {
               "name": "Katun",
-              "price": 180000
+              "price": 180000,
+              "slug": "katun",
+              "description": "Phối cụm mi dài ngắn xen kẽ để tạo nét sắc và độ chuyển trên hàng mi.",
+              "faq": [
+                [
+                  "Có thể điều chỉnh độ đậm không?",
+                  "Hãy cho Tharo biết bạn thích hiệu ứng nhẹ hoặc rõ nét để tiệm tư vấn."
+                ]
+              ],
+              "image": "/images/dich-vu/noi-mi/katun.webp"
             },
             {
               "name": "Mi em bé",
-              "price": 190000
+              "price": 190000,
+              "slug": "mi-em-be",
+              "description": "Kiểu mi mảnh, hướng đến tổng thể nhẹ và tự nhiên.",
+              "faq": [
+                [
+                  "Mi em bé có hợp trang điểm hằng ngày không?",
+                  "Đây là lựa chọn thiên về vẻ nhẹ nhàng. Bạn có thể hỏi về độ dài theo dáng mắt."
+                ]
+              ],
+              "image": "/images/dich-vu/noi-mi/mi-em-be.webp"
             },
             {
               "name": "Đuôi cá",
-              "price": 180000
+              "price": 180000,
+              "slug": "duoi-ca",
+              "description": "Nhấn phần đuôi mi bằng các cụm mi xòe để tạo điểm nhấn khi nhìn nghiêng.",
+              "faq": [
+                [
+                  "Đuôi cá có phải cùng kiểu Fox Eye không?",
+                  "Hai kiểu đều có thể nhấn đuôi. Hãy dùng ảnh mẫu để chốt hiệu ứng bạn thích."
+                ]
+              ],
+              "image": "/images/dich-vu/noi-mi/duoi-ca.webp"
             },
             {
               "name": "Fox Eye",
-              "price": 180000
+              "price": 180000,
+              "slug": "fox-eye",
+              "description": "Tạo đường mi kéo dài dần về phía đuôi cho ánh nhìn sắc hơn.",
+              "faq": [
+                [
+                  "Dáng mắt nào hợp Fox Eye?",
+                  "Tharo sẽ kiểm tra dáng mắt và tư vấn độ dài phần đuôi."
+                ]
+              ],
+              "image": "/images/dich-vu/noi-mi/fox-eye.webp"
             }
+          ],
+          "process": [
+            "Kiểm tra dáng mắt và tình trạng mi tự nhiên.",
+            "Thống nhất kiểu, độ dài và độ đậm trước khi nối.",
+            "Kiểm tra kết quả và trao đổi cách chăm sóc mi sau buổi hẹn."
           ]
         },
         {
@@ -170,37 +407,114 @@
           "items": [
             {
               "name": "Lông thỏ",
-              "price": 30000
+              "price": 30000,
+              "slug": "long-tho",
+              "description": "Tùy chọn mix mi lông thỏ khi muốn tạo cảm giác mềm và nhẹ hơn.",
+              "faq": [
+                [
+                  "Có đặt riêng được không?",
+                  "Đây là lựa chọn mix thêm. Hãy chọn kiểu nền và hỏi tổng giá khi đặt lịch."
+                ]
+              ],
+              "image": "/images/dich-vu/noi-mi/long-tho.webp"
             },
             {
               "name": "Tàng hình",
-              "price": 30000
+              "price": 30000,
+              "slug": "tang-hinh",
+              "description": "Tùy chọn mix thêm cho khách muốn giữ nét tự nhiên ở những vùng cần chuyển độ đậm.",
+              "faq": [
+                [
+                  "Nên mix ở vị trí nào?",
+                  "Tharo sẽ tư vấn vị trí theo kiểu nền và độ tự nhiên mong muốn."
+                ]
+              ],
+              "image": "/images/dich-vu/noi-mi/tang-hinh.webp"
             },
             {
               "name": "Lông vũ",
-              "price": 30000
+              "price": 30000,
+              "slug": "long-vu",
+              "description": "Tùy chọn mix thêm để tạo nét mi nhẹ như lông vũ.",
+              "faq": [
+                [
+                  "Có thể mix với kiểu mi có sẵn không?",
+                  "Hãy gửi mẫu nền để Tharo tư vấn cách phối và tổng giá."
+                ]
+              ],
+              "image": "/images/dich-vu/noi-mi/long-vu.webp"
             },
             {
               "name": "Douyin",
-              "price": 40000
+              "price": 40000,
+              "slug": "douyin",
+              "description": "Tùy chọn mix các cụm mi tách nét theo phong cách Douyin.",
+              "faq": [
+                [
+                  "40.000 ₫ có phải giá một bộ mi không?",
+                  "Đây là giá phần mix Douyin. Tổng giá còn tùy kiểu mi nền đã chọn."
+                ]
+              ],
+              "image": "/images/dich-vu/noi-mi/douyin.webp"
             },
             {
               "name": "Hoa nhỏ",
-              "price": 40000
+              "price": 40000,
+              "slug": "hoa-nho",
+              "description": "Tùy chọn mix các cụm mi nhỏ tạo điểm nhấn trên kiểu nền.",
+              "faq": [
+                [
+                  "Có thể chỉ nhấn một vài cụm không?",
+                  "Bạn có thể trao đổi số cụm và vị trí khi chọn mẫu."
+                ]
+              ],
+              "image": "/images/dich-vu/noi-mi/hoa-nho.webp"
             },
             {
               "name": "Mi màu",
-              "price": 20000
+              "price": 20000,
+              "slug": "mi-mau",
+              "description": "Phối thêm sợi mi màu để tạo điểm nhấn trên nền mi đã chọn.",
+              "faq": [
+                [
+                  "Có thể chọn màu trước không?",
+                  "Hãy nhắn Tharo để hỏi các màu sẵn có và vị trí phối."
+                ]
+              ],
+              "image": "/images/dich-vu/noi-mi/mi-mau.webp"
             },
             {
               "name": "Đa tầng",
-              "price": 40000
+              "price": 40000,
+              "slug": "da-tang",
+              "description": "Phối mi theo nhiều lớp để hàng mi có chiều sâu rõ hơn.",
+              "faq": [
+                [
+                  "Mix đa tầng có làm mi trông đậm hơn không?",
+                  "Hiệu ứng tùy kiểu nền và mật độ. Tiệm có thể tư vấn mức phù hợp."
+                ]
+              ],
+              "image": "/images/dich-vu/noi-mi/da-tang.webp"
             },
             {
               "name": "Mi dưới",
               "price": 30000,
-              "maxPrice": 50000
+              "maxPrice": 50000,
+              "slug": "mi-duoi",
+              "description": "Bổ sung điểm nhấn ở hàng mi dưới. Giá thay đổi theo lựa chọn thực tế.",
+              "faq": [
+                [
+                  "Vì sao giá mi dưới là một khoảng?",
+                  "Tharo sẽ xác nhận kiểu thực hiện và mức giá trước khi làm."
+                ]
+              ],
+              "image": "/images/dich-vu/noi-mi/mi-duoi.webp"
             }
+          ],
+          "process": [
+            "Chọn kiểu mi nền và trao đổi hiệu ứng muốn phối thêm.",
+            "Thống nhất chất liệu, vị trí phối và tổng giá.",
+            "Kiểm tra độ cân đối của hàng mi sau khi kết hợp."
           ]
         },
         {
@@ -209,22 +523,78 @@
             {
               "name": "Mi thiết kế",
               "price": 200000,
-              "note": "Chưa cộng chất liệu."
+              "note": "Chưa cộng chất liệu.",
+              "slug": "mi-thiet-ke",
+              "description": "Thiết kế hàng mi theo mẫu và dáng mắt mong muốn. Giá chưa cộng chất liệu.",
+              "faq": [
+                [
+                  "200.000 ₫ đã gồm chất liệu chưa?",
+                  "Chưa. Hãy trao đổi chất liệu, mẫu và tổng giá trước khi chốt."
+                ]
+              ],
+              "image": "/images/dich-vu/noi-mi/mi-thiet-ke.webp"
             },
             {
               "name": "Uốn mi phủ collagen và phủ đen",
               "price": 170000,
-              "maxPrice": 200000
+              "maxPrice": 200000,
+              "slug": "uon-mi-phu-collagen-va-phu-den",
+              "description": "Uốn mi tự nhiên kết hợp phủ collagen và phủ đen theo lựa chọn tại tiệm.",
+              "faq": [
+                [
+                  "Nên chọn uốn hay nối mi?",
+                  "Uốn làm cong mi sẵn có. Nếu muốn thêm độ dài hoặc độ dày rõ hơn, hỏi tiệm về nối mi."
+                ]
+              ],
+              "image": "/images/dich-vu/noi-mi/uon-mi-phu-collagen-va-phu-den.webp",
+              "process": [
+                "Kiểm tra mi tự nhiên và trao đổi độ cong mong muốn.",
+                "Thống nhất sản phẩm sử dụng rồi thực hiện uốn và phủ theo gói đã chọn.",
+                "Kiểm tra độ cong và trao đổi cách chăm sóc sau khi uốn."
+              ]
             },
             {
               "name": "Tháo mi",
-              "price": 20000
+              "price": 20000,
+              "slug": "thao-mi",
+              "description": "Tháo bộ mi nối hiện có tại tiệm trước khi nghỉ hoặc thay kiểu.",
+              "faq": [
+                [
+                  "Có nên tự kéo mi nối ra trước khi đến không?",
+                  "Hãy để tiệm kiểm tra và tháo, đặc biệt nếu mi đang rối hoặc dính chặt."
+                ]
+              ],
+              "image": "/images/dich-vu/noi-mi/thao-mi.webp",
+              "process": [
+                "Kiểm tra bộ mi nối và trao đổi vùng mắt dễ nhạy cảm.",
+                "Thực hiện tháo mi tại tiệm sau khi thống nhất với khách.",
+                "Kiểm tra lại mi tự nhiên sau khi tháo."
+              ]
             },
             {
               "name": "Dặm mi",
               "price": 80000,
-              "maxPrice": 100000
+              "maxPrice": 100000,
+              "slug": "dam-mi",
+              "description": "Bổ sung mi ở những vùng thưa để làm đều bộ mi đang sử dụng.",
+              "faq": [
+                [
+                  "Khi nào nên dặm thay vì nối mới?",
+                  "Tharo sẽ xem tình trạng bộ mi hiện tại trước khi tư vấn."
+                ]
+              ],
+              "image": "/images/dich-vu/noi-mi/dam-mi.webp",
+              "process": [
+                "Kiểm tra lượng mi còn lại và các vùng thưa.",
+                "Thống nhất vùng cần dặm, dáng và độ đậm.",
+                "Bổ sung mi theo phương án đã chọn rồi kiểm tra độ cân đối."
+              ]
             }
+          ],
+          "process": [
+            "Kiểm tra tình trạng mi hiện tại và trao đổi mục tiêu của buổi hẹn.",
+            "Xác nhận phương án, chi phí và thực hiện dịch vụ đã chọn.",
+            "Kiểm tra lại và hỏi cách chăm sóc phù hợp sau khi làm."
           ]
         }
       ]
@@ -249,25 +619,75 @@
           "items": [
             {
               "name": "Gội bằng dầu thường",
-              "price": 50000
+              "price": 50000,
+              "slug": "goi-bang-dau-thuong",
+              "description": "Gội sạch tóc và da đầu với dầu gội thường.",
+              "faq": [
+                [
+                  "Có thể đổi sang dầu dược liệu không?",
+                  "Có thể hỏi tiệm về gói dầu cặp dược liệu và mức giá tương ứng."
+                ]
+              ],
+              "image": "/images/dich-vu/goi-dau/goi-bang-dau-thuong.webp"
             },
             {
               "name": "Gội bằng dầu cặp dược liệu",
               "price": 60000,
-              "maxPrice": 70000
+              "maxPrice": 70000,
+              "slug": "goi-bang-dau-cap-duoc-lieu",
+              "description": "Gội bằng dầu cặp dược liệu. Tharo xác nhận loại dầu và giá trước khi thực hiện.",
+              "faq": [
+                [
+                  "Tôi nhạy cảm với mùi hoặc thành phần thì sao?",
+                  "Báo trước cho tiệm để hỏi thành phần và lựa chọn thay thế."
+                ]
+              ],
+              "image": "/images/dich-vu/goi-dau/goi-bang-dau-cap-duoc-lieu.webp"
             },
             {
               "name": "Gội dưỡng sinh cơ bản",
-              "price": 150000
+              "price": 150000,
+              "slug": "goi-duong-sinh-co-ban",
+              "description": "Gói gội dưỡng sinh cơ bản dành cho khách muốn gội đầu và thư giãn.",
+              "faq": [
+                [
+                  "Gói cơ bản gồm những bước nào?",
+                  "Hãy hỏi tiệm danh sách bước và thời lượng của buổi hẹn khi đặt lịch."
+                ]
+              ],
+              "image": "/images/dich-vu/goi-dau/goi-duong-sinh-co-ban.webp"
             },
             {
               "name": "Gội dưỡng sinh thư giãn",
-              "price": 200000
+              "price": 200000,
+              "slug": "goi-duong-sinh-thu-gian",
+              "description": "Gói gội dưỡng sinh thư giãn cho khách muốn dành thêm thời gian chăm sóc tóc và da đầu.",
+              "faq": [
+                [
+                  "Có thể yêu cầu lực tay nhẹ hơn không?",
+                  "Có. Bạn có thể trao đổi mức lực thấy thoải mái trước và trong buổi gội."
+                ]
+              ],
+              "image": "/images/dich-vu/goi-dau/goi-duong-sinh-thu-gian.webp"
             },
             {
               "name": "Gội dưỡng sinh chuyên sâu",
-              "price": 300000
+              "price": 300000,
+              "slug": "goi-duong-sinh-chuyen-sau",
+              "description": "Gói dưỡng sinh chuyên sâu. Tiệm xác nhận nội dung và thời lượng trước buổi hẹn.",
+              "faq": [
+                [
+                  "Gói chuyên sâu khác gói thư giãn ở đâu?",
+                  "Hãy hỏi Tharo các bước thực tế và thời lượng để chọn gói phù hợp."
+                ]
+              ],
+              "image": "/images/dich-vu/goi-dau/goi-duong-sinh-chuyen-sau.webp"
             }
+          ],
+          "process": [
+            "Trao đổi về loại dầu gội, gói dưỡng sinh và vùng da đầu nhạy cảm nếu có.",
+            "Xác nhận thời lượng và nội dung gói trước khi bắt đầu.",
+            "Gội theo gói đã chọn và điều chỉnh lực tay theo phản hồi của bạn."
           ]
         },
         {
@@ -275,28 +695,92 @@
           "items": [
             {
               "name": "Rửa mặt",
-              "price": 10000
+              "price": 10000,
+              "slug": "rua-mat",
+              "description": "Dịch vụ làm sạch da mặt tại tiệm, có thể hỏi thêm khi đặt lịch gội đầu.",
+              "faq": [
+                [
+                  "Tôi đang dùng sản phẩm đặc trị thì sao?",
+                  "Báo trước nếu da nhạy cảm hoặc đang dùng sản phẩm dễ gây kích ứng."
+                ]
+              ],
+              "image": "/images/dich-vu/goi-dau/rua-mat.webp"
             },
             {
               "name": "Tẩy da chết",
-              "price": 10000
+              "price": 10000,
+              "slug": "tay-da-chet",
+              "description": "Tẩy da chết cho da mặt theo tình trạng da và sản phẩm tiệm tư vấn.",
+              "faq": [
+                [
+                  "Có nên thực hiện nếu da đang kích ứng không?",
+                  "Báo tình trạng da để tiệm trao đổi trước khi chọn thực hiện."
+                ]
+              ],
+              "image": "/images/dich-vu/goi-dau/tay-da-chet.webp"
             },
             {
               "name": "Đắp mặt và massage mặt",
-              "price": 30000
+              "price": 30000,
+              "slug": "dap-mat-va-massage-mat",
+              "description": "Đắp mặt kết hợp massage nhẹ, phù hợp khi muốn thêm một bước thư giãn.",
+              "faq": [
+                [
+                  "Có thể hỏi loại mặt nạ trước không?",
+                  "Có, hãy báo trước nếu từng nhạy cảm với thành phần mỹ phẩm."
+                ]
+              ],
+              "image": "/images/dich-vu/goi-dau/dap-mat-va-massage-mat.webp"
             },
             {
               "name": "Cạo lông mày",
-              "price": 5000
+              "price": 5000,
+              "slug": "cao-long-may",
+              "description": "Chỉnh gọn vùng lông mày theo dáng muốn giữ.",
+              "faq": [
+                [
+                  "Có thể giữ nguyên dáng hiện tại không?",
+                  "Cho kỹ thuật viên biết phần muốn giữ và phần muốn chỉnh trước khi làm."
+                ]
+              ],
+              "image": "/images/dich-vu/goi-dau/cao-long-may.webp"
             },
             {
               "name": "Cạo lông mặt",
-              "price": 5000
+              "price": 5000,
+              "slug": "cao-long-mat",
+              "description": "Dịch vụ cạo lông vùng mặt. Hãy báo trước nếu da đang kích ứng.",
+              "faq": [
+                [
+                  "Có cần tránh vùng da đang trầy xước không?",
+                  "Hãy chỉ rõ vùng da nhạy cảm hoặc trầy xước để tiệm cân nhắc trước khi làm."
+                ]
+              ],
+              "image": "/images/dich-vu/goi-dau/cao-long-mat.webp"
             },
             {
               "name": "Tẩy da chết chân tóc",
-              "price": 50000
+              "price": 50000,
+              "slug": "tay-da-chet-chan-toc",
+              "description": "Bổ sung bước làm sạch vùng chân tóc và da đầu vào buổi gội.",
+              "faq": [
+                [
+                  "Có thể chọn cùng gói gội không?",
+                  "Hỏi Tharo về cách kết hợp và tổng giá khi đặt lịch."
+                ]
+              ],
+              "image": "/images/dich-vu/goi-dau/tay-da-chet-chan-toc.webp",
+              "process": [
+                "Trao đổi về tình trạng da đầu và sản phẩm bạn từng nhạy cảm.",
+                "Xác nhận cách kết hợp với gói gội và thực hiện ở vùng chân tóc.",
+                "Làm sạch sản phẩm theo quy trình của tiệm và kiểm tra cảm giác da đầu."
+              ]
             }
+          ],
+          "process": [
+            "Trao đổi vùng cần chăm sóc và thông tin dị ứng nếu có.",
+            "Chọn sản phẩm hoặc cách thực hiện phù hợp sau khi kiểm tra.",
+            "Thực hiện dịch vụ đã chọn và kiểm tra lại vùng vừa chăm sóc."
           ]
         }
       ]
