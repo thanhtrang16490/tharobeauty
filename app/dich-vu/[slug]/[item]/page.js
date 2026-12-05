@@ -35,8 +35,7 @@ export default async function ServiceDetailPage({ params }) {
         <p className="kicker">{group.title}</p>
         <h1>{item.name}</h1>
         <p className="lead">{item.description}</p>
-        <p className="item-price">{price}</p>
-        {item.note && <p>{item.note}</p>}
+        <div className="item-price-panel"><span>Giá dịch vụ</span><p className="item-price">{price}</p>{item.note && <small>{item.note}</small>}</div>
         <div className="actions">
           <a className="button" href={`/dat-lich/#${bookingKey}`}>Đặt lịch dịch vụ này <ArrowUpRight size={17} /></a>
           <a className="text-link" href={`tel:${site.tel}`}>Gọi {site.phone}</a>
