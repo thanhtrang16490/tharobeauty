@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore } from "react";
-import { ArrowUpRight, Copy, Plus, X } from "lucide-react";
+import { useState, useSyncExternalStore } from "react";
+import { ArrowUpRight, Copy } from "lucide-react";
+import { formatPrice } from "../opening";
 
 function subscribe(listener) {
   window.addEventListener("hashchange", listener);
@@ -21,17 +22,28 @@ function localClock() {
   return { date: `${value("year")}-${value("month")}-${value("day")}`, time: `${value("hour")}:${value("minute")}` };
 }
 
+function formatRange(min, max) {
+  return min === max ? formatPrice(min) : `${formatPrice(min)} – ${formatPrice(max)}`;
+}
+
 export default function BookingForm({ services, timeSlots, messenger }) {
   const hash = useSyncExternalStore(subscribe, getHash, () => null);
-  const [rows, setRows] = useState([{ id: 0, value: null }]);
-  const nextRowId = useRef(1);
+  const [selection, setSelection] = useState(null);
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
-  const options = services.flatMap(service => [service, ...service.items]);
-  const preselected = options.find(service => service.slug === hash)?.slug ?? "";
-  const selectedRows = rows.map(row => ({ ...row, value: row.value ?? preselected }));
+  const options = services.flatMap(service => [{ ...service, title: `${service.title} (tư vấn chung)` }, ...service.items]);
+  const preselected = options.find(service => service.slug === hash)?.slug;
+  const chosen = selection ?? (preselected ? [preselected] : []);
+  const servicesToBook = options.filter(option => chosen.includes(option.slug));
+  const priced = servicesToBook.filter(option => Number.isFinite(option.price));
+  const pendingQuote = servicesToBook.some(option => !Number.isFinite(option.price) || option.note);
+  const total = priced.length ? formatRange(
+    priced.reduce((sum, option) => sum + option.price, 0),
+    priced.reduce((sum, option) => sum + (option.maxPrice ?? option.price), 0)
+  ) : null;
+  const initialGroup = preselected?.split("/")[0] ?? services[0]?.slug;
 
   const clock = hash === null ? null : localClock();
   const availableSlots = date === clock?.date ? timeSlots.filter(slot => slot > clock.time) : timeSlots;
@@ -41,14 +53,11 @@ export default function BookingForm({ services, timeSlots, messenger }) {
     setStatus("");
   }
 
-  function addService() {
-    const id = nextRowId.current++;
-    setRows(current => [...current, { id, value: "" }]);
-    clearPreview();
-  }
-
-  function removeService(id) {
-    setRows(current => current.filter(row => row.id !== id));
+  function toggleService(slug, checked) {
+    setSelection(current => {
+      const previous = current ?? (preselected ? [preselected] : []);
+      return checked ? [...previous, slug] : previous.filter(item => item !== slug);
+    });
     clearPreview();
   }
 
@@ -57,10 +66,11 @@ export default function BookingForm({ services, timeSlots, messenger }) {
     const form = event.currentTarget;
     const input = new FormData(form);
     const [year, month, day] = String(input.get("date")).split("-");
-    const servicesToBook = [...new Set(input.getAll("service"))]
-      .map(slug => options.find(option => option.slug === slug))
-      .filter(Boolean);
-    if (!servicesToBook.length) return;
+    if (!servicesToBook.length) {
+      setStatus("Vui lòng chọn ít nhất một dịch vụ.");
+      form.querySelector(".booking-options summary")?.focus();
+      return;
+    }
     const customer = String(input.get("customer")).trim();
     const phone = String(input.get("phone")).trim();
     if (!customer || !/^\+?[0-9]{8,15}$/.test(phone.replace(/[ ().-]/g, ""))) {
@@ -85,11 +95,16 @@ export default function BookingForm({ services, timeSlots, messenger }) {
       form.elements.namedItem("time").focus();
       return;
     }
-    const serviceList = servicesToBook.map(({ title }) => `- ${title}`).join("\n");
+    const serviceList = servicesToBook.map(({ title, price, maxPrice, note }) => {
+      const pricing = Number.isFinite(price) ? formatRange(price, maxPrice ?? price) : "Cần tư vấn giá";
+      return `- ${title}: ${pricing}${note ? ` (${note})` : ""}`;
+    }).join("\n");
     const notes = String(input.get("notes")).trim();
     const lines = [
       "Chào Tharo Beauty! Mình muốn hỏi lịch các dịch vụ sau:",
       serviceList,
+      total && `Tạm tính cho mỗi dịch vụ đã chọn một lượt: ${total}.`,
+      pendingQuote && "Tạm tính chưa gồm các khoản cần tiệm báo thêm.",
       `Họ và tên: ${customer}.`,
       `Số điện thoại: ${phone}.`,
       `Ngày giờ mong muốn: ${input.get("time")}, ngày ${day}/${month}/${year}.`,
@@ -114,26 +129,29 @@ export default function BookingForm({ services, timeSlots, messenger }) {
     <form onSubmit={prepare} onChange={clearPreview}>
       <fieldset className="booking-service-list">
         <legend>Dịch vụ muốn đặt</legend>
-        {selectedRows.map(({ id, value }, index) => {
-          const unavailable = new Set(selectedRows.filter(row => row.id !== id).map(row => row.value));
-          return <div className="booking-service" key={id}>
-            <label htmlFor={`visit-service-${id}`}>Dịch vụ {index + 1}</label>
-            <div className="booking-service-controls">
-              <select id={`visit-service-${id}`} name="service" value={value} onChange={event => {
-                const nextValue = event.target.value;
-                setRows(current => current.map(row => row.id === id ? { id, value: nextValue } : row));
-              }} required>
-                <option value="">Chọn dịch vụ</option>
-                {services.map(({ slug, title, items }) => <optgroup key={slug} label={title}>
-                  <option value={slug} disabled={unavailable.has(slug)}>{title} (tư vấn chung)</option>
-                  {items.map(item => <option key={item.slug} value={item.slug} disabled={unavailable.has(item.slug)}>{item.title}</option>)}
-                </optgroup>)}
-              </select>
-              {rows.length > 1 && <button type="button" className="booking-remove" onClick={() => removeService(id)} aria-label={`Bỏ dịch vụ ${index + 1}`}><X size={18} aria-hidden="true" /></button>}
-            </div>
-          </div>;
-        })}
-        <button className="text-link booking-add" type="button" onClick={addService} disabled={rows.length >= options.length}><Plus size={17} aria-hidden="true" /> Thêm dịch vụ</button>
+        <div className="booking-options">
+          {services.map(({ slug, title, items }) => {
+            const groupOptions = [{ slug, title: "Tư vấn chung" }, ...items];
+            const count = groupOptions.filter(option => chosen.includes(option.slug)).length;
+            return <details className="booking-option-group" key={slug} open={slug === initialGroup}>
+              <summary>{title}{count > 0 && <span>{count} đã chọn</span>}</summary>
+              <div>
+                {groupOptions.map(option => <label className="booking-option" key={option.slug}>
+                  <input type="checkbox" name="service" value={option.slug}
+                    checked={chosen.includes(option.slug)}
+                    onChange={event => toggleService(option.slug, event.target.checked)} />
+                  <span>{option.title}{option.note && <small>{option.note}</small>}</span>
+                  <strong>{Number.isFinite(option.price) ? formatRange(option.price, option.maxPrice ?? option.price) : "Hỏi giá"}</strong>
+                </label>)}
+              </div>
+            </details>;
+          })}
+        </div>
+        <div className="booking-total" aria-live="polite">
+          <div><strong>Tổng tạm tính</strong><span>{total ?? (servicesToBook.length ? "Chờ báo giá" : "Chưa chọn dịch vụ")}</span></div>
+          {total && <p>Tính một lượt cho mỗi dịch vụ đã chọn. Nếu nhiều khách cùng làm một dịch vụ, vui lòng ghi số người ở phần ghi chú.</p>}
+          {total && pendingQuote && <p>Chưa gồm các khoản cần tiệm báo thêm.</p>}
+        </div>
       </fieldset>
       <div className="booking-fields">
         <div><label htmlFor="visit-customer">Họ và tên</label><input id="visit-customer" name="customer" autoComplete="name" maxLength={80} required /></div>

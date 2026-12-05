@@ -27,7 +27,7 @@ export default function BookingPage() {
     slug,
     title,
     items: serviceDetails.filter(entry => entry.category.slug === slug)
-      .map(({ bookingKey, item }) => ({ slug: bookingKey, title: item.name })),
+      .map(({ bookingKey, item }) => ({ slug: bookingKey, title: item.name, price: item.price, maxPrice: item.maxPrice, note: item.note })),
   }));
 
   return <main id="noi-dung" className="shell booking">
