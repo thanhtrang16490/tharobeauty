@@ -23,7 +23,7 @@ function localClock() {
 }
 
 function formatRange(min, max) {
-  if (min === 0 && max === 0) return "Miễn phí";
+  if (min === 0 && max === 0) return "Miễn Phí";
   return min === max ? formatPrice(min) : `${formatPrice(min)} – ${formatPrice(max)}`;
 }
 
